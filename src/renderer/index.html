@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:"
+    />
+    <title>JirAlert</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="titlebar">
+      <div class="brand">
+        <img class="logo" src="../../assets/jira.png" alt="" />
+        <span class="dot" id="status-dot" data-state="idle"></span>
+        <span class="app-name" id="app-name">JirAlert</span>
+        <span class="byline">Created by Ramiro Ambrosetti</span>
+      </div>
+
+      <span class="status" id="status-text">Arrancando…</span>
+
+      <div class="window-controls">
+        <button id="win-min" class="win-btn" title="Minimizar" aria-label="Minimizar">&#8211;</button>
+        <button id="win-max" class="win-btn" title="Maximizar" aria-label="Maximizar">&#9723;</button>
+        <button id="win-close" class="win-btn close" title="Ocultar en la bandeja" aria-label="Cerrar">&#10005;</button>
+      </div>
+    </div>
+
+    <div class="shell">
+      <aside>
+        <div class="side-head">
+          <span>Vigilancias</span>
+          <button id="add-target" class="icon" title="Agregar vigilancia">+</button>
+        </div>
+
+        <ul id="target-list"></ul>
+
+        <form id="add-form" hidden>
+          <input id="add-url" type="text" spellcheck="false" autocomplete="off" placeholder="https://.../browse/CLAVE-123" />
+          <input id="add-name" type="text" autocomplete="off" placeholder="Nombre (opcional)" />
+          <div class="row">
+            <button type="submit" class="primary small">Agregar</button>
+            <button type="button" id="add-cancel" class="small">Cancelar</button>
+          </div>
+          <p class="error" id="add-error" hidden></p>
+        </form>
+      </aside>
+
+      <main>
+        <section class="card">
+          <h2 class="collapsible" id="settings-toggle" role="button" tabindex="0" aria-expanded="true">
+            <span class="chevron">›</span>
+            <span>Vigilancia activa</span>
+          </h2>
+
+          <div id="settings-body">
+            <div class="field">
+              <label for="name">Nombre</label>
+              <input id="name" type="text" autocomplete="off" />
+            </div>
+
+            <div class="field">
+              <label for="url">URL del ticket</label>
+              <input id="url" type="text" spellcheck="false" autocomplete="off" />
+              <p class="hint" id="jql-hint"></p>
+            </div>
+
+            <div class="row wrap">
+              <div class="inline">
+                <label for="interval">Revisar cada</label>
+                <select id="interval"></select>
+              </div>
+              <span class="spacer"></span>
+              <button id="save" class="primary">Guardar</button>
+              <button id="check">Revisar ahora</button>
+              <button id="login" class="ghost">Iniciar sesión</button>
+              <button id="test-notify" class="ghost">Probar notificación</button>
+              <button id="remove" class="danger">Eliminar</button>
+            </div>
+
+            <label class="switch">
+              <input type="checkbox" id="autostart" />
+              <span>
+                Iniciar con Windows
+                <small>Arranca directo en la bandeja, sin abrir ventana.</small>
+              </span>
+            </label>
+
+            <p class="error" id="error" hidden></p>
+          </div>
+        </section>
+
+        <section class="card">
+          <div class="row wrap filters">
+            <div class="inline">
+              <label for="f-status">Estado</label>
+              <select id="f-status"></select>
+            </div>
+            <div class="inline">
+              <label for="f-from">Desde</label>
+              <input id="f-from" type="date" />
+            </div>
+            <div class="inline">
+              <label for="f-to">Hasta</label>
+              <input id="f-to" type="date" />
+            </div>
+            <span class="spacer"></span>
+            <span class="meta" id="f-count"></span>
+            <button id="f-clear" class="ghost small">Limpiar</button>
+          </div>
+        </section>
+
+        <section class="card">
+          <h2>
+            Nuevas <span class="badge" id="fresh-count">0</span>
+            <span class="spacer"></span>
+            <button id="fresh-clear" class="small">Marcar todas como vistas</button>
+          </h2>
+          <ul class="list" id="fresh-list"></ul>
+          <p class="empty" id="fresh-empty">Nada nuevo en esta vigilancia.</p>
+        </section>
+
+        <section class="card">
+          <h2>Todo lo registrado <span class="badge" id="all-count">0</span></h2>
+          <ul class="list" id="all-list"></ul>
+          <p class="empty" id="all-empty">Todavía no hay lecturas.</p>
+        </section>
+      </main>
+    </div>
+
+    <footer id="footer">Cerrar la ventana no detiene la vigilancia: sigue en la bandeja.</footer>
+
+    <script src="renderer.js"></script>
+  </body>
+</html>

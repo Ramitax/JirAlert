@@ -1,0 +1,40 @@
+{
+  "name": "jiralert",
+  "productName": "JirAlert",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Desktop watcher that notifies when a new Jira sub-task appears",
+  "author": "Ramiro Ambrosetti",
+  "main": "src/main.js",
+  "scripts": {
+    "start": "electron .",
+    "test": "node --test",
+    "package": "electron-builder --win dir"
+  },
+  "devDependencies": {
+    "electron": "^33.4.11",
+    "electron-builder": "^26.18.0"
+  },
+  "build": {
+    "appId": "com.mcmutual.jiralert",
+    "productName": "JirAlert",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "src/**/*",
+      "assets/**/*",
+      "package.json"
+    ],
+    "win": {
+      "icon": "assets/jira.png",
+      "target": [
+        "dir"
+      ]
+    }
+  },
+  "allowScripts": {
+    "electron@33.4.11": true,
+    "electron-winstaller@5.4.0": true
+  }
+}
