@@ -9,7 +9,9 @@
   "scripts": {
     "start": "electron .",
     "test": "node --test",
-    "package": "electron-builder --win dir"
+    "package": "electron-builder --win dir",
+    "package:installer": "electron-builder --win nsis",
+    "package:portable": "electron-builder --win portable"
   },
   "devDependencies": {
     "electron": "^33.4.11",
@@ -31,6 +33,14 @@
       "target": [
         "dir"
       ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "artifactName": "JirAlert-Setup-${version}.${ext}"
+    },
+    "portable": {
+      "artifactName": "JirAlert-Portable-${version}.${ext}"
     }
   },
   "allowScripts": {
